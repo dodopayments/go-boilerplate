@@ -1,0 +1,126 @@
+{{ define "content" }}
+<div class="min-h-screen flex flex-col items-center justify-center p-4">
+    <header class="w-full max-w-6xl flex justify-between items-center py-6">
+        <div class="text-2xl font-bold">Dodo Payments</div>
+        <nav class="flex items-center gap-3">
+            <button onclick="handlePortal()" class="text-gray-300 hover:text-white transition">
+                Customer Portal
+            </button>
+        </nav>
+    </header>
+
+    <main class="flex-1 w-full max-w-6xl flex flex-col items-center justify-center text-center">
+        <h1
+            class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent">
+            Simple, Transparent Pricing
+        </h1>
+        <p class="text-xl text-gray-400 mb-12 max-w-2xl">
+            Start accepting payments in minutes with Dodo Payments. No hidden fees, no surprises.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8 w-full">
+            {{ range $index, $product := .Products }}
+            <div
+                class="border border-gray-800 rounded-2xl p-8 bg-gray-900/50 backdrop-blur hover:border-gray-700 transition {{ if eq $index 1 }}border-gray-700 bg-gray-900 relative transform scale-105 shadow-2xl{{ end }}">
+                {{ if eq $index 1 }}
+                <div
+                    class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-white text-black px-3 py-1 rounded-full text-sm font-bold">
+                    Popular
+                </div>
+                {{ end }}
+                <h3 class="text-xl font-semibold mb-2">{{ $product.Name }}</h3>
+                <div class="text-4xl font-bold mb-6">
+                    {{ if lt $product.Price 100000 }} ${{ printf "%.2f" (divf $product.Price 100) }}<span
+                        class="text-lg text-gray-500 font-normal">/mo</span>
+                    {{ else }}
+                    Custom
+                    {{ end }}
+                </div>
+                <ul class="text-left space-y-3 mb-8 text-gray-400">
+                    {{ range $feature := $product.Features }}
+                    <li class="flex items-center"><span class="mr-2 text-green-500">✓</span> {{ $feature }}</li>
+                    {{ end }}
+                </ul>
+                <button onclick="handleCheckout('{{ $product.ProductID }}')"
+                    class="w-full py-3 rounded-lg {{ if eq $index 1 }}bg-white text-black{{ else }}border border-gray-700{{ end }} font-semibold hover:{{ if eq $index 1 }}bg-gray-200{{ else }}bg-gray-800{{ end }} transition">
+                    Get Started
+                </button>
+            </div>
+            {{ end }}
+        </div>
+    </main>
+
+    <footer class="w-full max-w-6xl py-8 mt-12 border-t border-gray-800 text-center text-gray-500">
+        <p>&copy; 2025 Dodo Payments Boilerplate. All rights reserved.</p>
+    </footer>
+</div>
+
+<script>
+    // Ensure global app context exists for passing session data like email
+    window.APP = window.APP || {};
+
+    async function handleCheckout(productId) {
+        try {
+            // In a real app, get customer data from your authentication system
+            const customerData = {
+                name: "John Doe",
+                email: "john@example.com"
+            };
+            // Persist customer details for portal flow
+            window.APP.customer = customerData;
+
+            const response = await fetch('/api/checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    product_id: productId,
+                    customer: customerData  // Pre-fill customer data
+                }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                console.log(response);
+                window.location.href = data.checkout_url;
+            } else {
+                alert('Error creating checkout session: ' + (data.detail || 'Unknown error'));
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    }
+
+    async function handlePortal() {
+        try {
+            // Backend requires email to look up the customer
+            // Using the same hardcoded email as checkout for the demo
+            const email = (window.APP && window.APP.customer && window.APP.customer.email) || "john@example.com";
+            const name = (window.APP && window.APP.customer && window.APP.customer.name) || "John Doe";
+
+            const response = await fetch('/api/customer-portal', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, name }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.portal_url) {
+                window.location.href = data.portal_url;
+            } else {
+                const msg = (data && (data.detail || data.error || data.message)) || 'Unknown error';
+                alert('Error accessing portal: ' + msg);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    }
+</script>
+{{ end }}
