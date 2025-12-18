@@ -1,5 +1,9 @@
 # Dodo Payments Go Boilerplate
 
+<a href="https://discord.gg/bYqAp4ayYh">
+    <img src="https://img.shields.io/discord/1305511580854779984?label=Join%20Discord&logo=discord" alt="Join Discord" />
+</a>
+
 A minimal, production-ready Go boilerplate for integrating [Dodo Payments](https://dodopayments.com/). This project demonstrates how to implement checkout flows, handle webhooks, and manage customer portals using the `dodopayments-go` SDK.
 
 ## ✨ Features
