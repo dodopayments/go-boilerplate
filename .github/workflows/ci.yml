@@ -1,0 +1,34 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Block malicious packages (safe-chain)
+        uses: dodopayments/safe-chain-action@40f16a735d6ecc13992f0d2fde6e56a4da5e54e8 # v1.0.0
+        with:
+          enabled: ${{ vars.SAFE_CHAIN_ENABLED != 'false' }}
+      - run: go mod download && go mod verify
+      - run: go build ./...
+      - run: go vet ./...
+      - name: Boot smoke (placeholder env)
+        env:
+          DODO_PAYMENTS_API_KEY: placeholder
+          DODO_PAYMENTS_WEBHOOK_KEY: whsec_dGhpc19pc19hX3BsYWNlaG9sZGVyX3ZhbHVl
+          DODO_PAYMENTS_ENVIRONMENT: test_mode
+          PORT: "8080"
+        run: |
+          go build -o bin/server ./cmd/server
+          ./bin/server > server.log 2>&1 &
+          trap 'cat server.log; kill %1 || true' EXIT
+          curl --fail --retry 20 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8080/health
+          curl --fail --max-time 3 -o /dev/null http://127.0.0.1:8080/

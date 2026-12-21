@@ -20,7 +20,7 @@ A minimal, production-ready Go boilerplate for integrating [Dodo Payments](https
 
 Before you begin, make sure you have:
 
-- **Go 1.21+**
+- **Go 1.24+** (matches `go.mod`)
 - **Dodo Payments Account** (to access API and Webhook Keys from dashboard)
 
 ## 🚀 Quick Start
