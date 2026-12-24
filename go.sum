@@ -1,5 +1,5 @@
-github.com/dodopayments/dodopayments-go v1.130.0 h1:7S5tkggrIQ2hhjwTcbwTfN1rAYCu88/20G4LRFIsLYM=
-github.com/dodopayments/dodopayments-go v1.130.0/go.mod h1:HxjPGB0RX6cmYDFD6mgPesIvtg6rQpJAlHXaT+/S9wo=
+github.com/dodopayments/dodopayments-go v1.131.0 h1:t5z3eEI0UjFA0W6WB0t++MzriytvP44X6v8MesBXsOU=
+github.com/dodopayments/dodopayments-go v1.131.0/go.mod h1:HxjPGB0RX6cmYDFD6mgPesIvtg6rQpJAlHXaT+/S9wo=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/joho/godotenv v1.5.1 h1:7eLL/+HRGLY0ldzfGMeQkb7vMd0as4CfYvUVzLqw0N0=
