@@ -3,7 +3,7 @@ module go-dodo
 go 1.24.4
 
 require (
-	github.com/dodopayments/dodopayments-go v1.130.0
+	github.com/dodopayments/dodopayments-go v1.131.0
 	github.com/joho/godotenv v1.5.1
 )
 
